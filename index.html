@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Spot | Official Server</title>
+    
+    <!-- Minecraft Font -->
+    <link href="https://fonts.cdnfonts.com/css/minecraft-4" rel="stylesheet">
+    
+    <style>
+        /* --- GLOBAL RESET --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            /* SOLID BABY BLUE BACKGROUND */
+            background-color: #87CEFA; 
+
+            font-family: 'Minecraft', sans-serif; 
+            color: #ffffff;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- TITLE SECTION --- */
+        header {
+            margin-top: 60px;
+            text-align: center;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-size: 4rem; 
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #ffffff;
+            /* DEEP BLUE SHADOW for contrast against light background */
+            text-shadow: 
+                4px 4px 0px #4682B4, 
+                -1px -1px 0 #4682B4,  
+                1px -1px 0 #4682B4,
+                -1px 1px 0 #4682B4,
+                1px 1px 0 #4682B4;
+        }
+
+        /* --- REASON TEXT --- */
+        .reason-section {
+            margin: 30px 0;
+            text-align: center;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .reason-text {
+            font-size: 1.3rem;
+            color: #ffffff; 
+            text-shadow: 2px 2px 0px #4682B4; /* Outline to make white text pop */
+            margin-bottom: 5px;
+        }
+
+        /* --- STAGGERED GALLERY --- */
+        .gallery-container {
+            display: flex;
+            justify-content: center;
+            align-items: center; /* Aligns them vertically relative to each other */
+            gap: 30px;
+            width: 90%;
+            max-width: 1100px;
+            margin: 50px 0;
+            padding: 20px;
+        }
+
+        .gallery-item {
+            flex: 1; 
+            height: 250px;
+            background: #a2d9ff;
+            /* WHITE OUTLINE */
+            border: 5px solid #ffffff; 
+            position: relative;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            box-shadow: 6px 6px 0px rgba(70, 130, 180, 0.4); /* Soft shadow */
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            image-rendering: pixelated; 
+        }
+
+        /* --- THE STAGGER EFFECT --- */
+        /* This pushes the 2nd (Middle) image DOWN to create the "Steps" look */
+        .gallery-item:nth-child(2) {
+            transform: translateY(40px);
+        }
+
+        /* Hover Effects */
+        .gallery-item:hover {
+            transform: scale(1.05); 
+            border-color: #fff700; /* Yellow border on hover */
+            z-index: 10;
+        }
+        /* We need to keep the offset on the middle one even when hovering */
+        .gallery-item:nth-child(2):hover {
+            transform: translateY(40px) scale(1.05);
+        }
+
+        /* --- ACTIONS (IP & BUTTONS) --- */
+        .action-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 100px;
+        }
+
+        .ip-box {
+            background: #ffffff; /* White Box */
+            padding: 15px 30px;
+            border: 3px solid #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 4px 4px 0px #4682B4;
+        }
+
+        .ip-box span {
+            color: #4682B4; /* Blue Text inside white box */
+            font-weight: bold;
+        }
+
+        .ip-box:active {
+            transform: translateY(2px);
+            box-shadow: 2px 2px 0px #4682B4;
+        }
+
+        /* --- CREDITS --- */
+        .spacer { flex-grow: 1; }
+
+        .credit-container {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end; 
+            padding: 20px;
+            margin-bottom: 10px;
+        }
+
+        .chat-bubble {
+            background: #ffffff;
+            color: #4682B4;
+            padding: 8px 12px;
+            font-size: 0.8rem; 
+            position: relative;
+            margin-bottom: 10px;
+            margin-right: 15px; 
+            border: 2px solid #4682B4;
+            box-shadow: 3px 3px 0px rgba(0,0,0,0.1);
+            font-weight: bold;
+        }
+
+        /* Chat bubble triangle */
+        .chat-bubble::after {
+            content: ''; position: absolute; bottom: -8px; right: 10px;
+            width: 0; height: 0; border-left: 8px solid transparent;
+            border-right: 8px solid transparent; border-top: 8px solid #4682B4;
+        }
+        .chat-bubble::before {
+            content: ''; position: absolute; bottom: -4px; right: 13px;
+            width: 0; height: 0; border-left: 5px solid transparent;
+            border-right: 5px solid transparent; border-top: 5px solid #ffffff; z-index: 1;
+        }
+
+        .avatar-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border: 3px solid #ffffff;
+            box-shadow: 3px 3px 0px #4682B4;
+        }
+
+        .credit-text {
+            font-size: 0.7rem;
+            color: #ffffff;
+            text-shadow: 1px 1px 2px #4682B4;
+            text-transform: uppercase;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .gallery-container { flex-direction: column; gap: 15px; }
+            .gallery-item:nth-child(2) { transform: translateY(0); } /* Remove stagger on mobile */
+            h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>SWEET SPOT</h1>
+    </header>
+
+    <section class="reason-section">
+        <p class="reason-text">The Sweetest Spot for</p>
+        <p class="reason-text" style="color: #fff700; text-shadow: 2px 2px 0px #4682B4;">MINECRAFT GAMING</p>
+    </section>
+
+    <section class="gallery-container">
+        <!-- 
+           TIP: Name your images sweet1.png, sweet2.png, sweet3.png 
+           and put them in the same folder.
+        -->
+        <div class="gallery-item">
+            <img src="https://via.placeholder.com/400x300/87CEEB/ffffff?text=Img+1" alt="Image 1">
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://via.placeholder.com/400x300/87CEEB/ffffff?text=Img+2" alt="Image 2">
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://via.placeholder.com/400x300/87CEEB/ffffff?text=Img+3" alt="Image 3">
+        </div>
+    </section>
+
+    <section class="action-area">
+        <div class="ip-box" onclick="copyIP()">
+            <span>IP: sweetspotmc.net</span>
+        </div>
+    </section>
+
+    <div class="spacer"></div>
+
+    <!-- CREDITS -->
+    <div class="credit-container">
+        <div class="chat-bubble">
+            Designed by CodeControl
+        </div>
+        <div class="avatar-group">
+            <div class="credit-text">WEBSITE CREDIT</div>
+            <!-- CodeControl Head -->
+            <img class="avatar" src="https://mc-heads.net/avatar/CodeControl" alt="CodeControl">
+        </div>
+    </div>
+
+    <script>
+        function copyIP() {
+            const ip = "sweetspotmc.net"; 
+            navigator.clipboard.writeText(ip).then(() => {
+                alert("IP Copied: sweetspotmc.net");
+            }).catch(err => { console.error('Failed to copy: ', err); });
+        }
+    </script>
+</body>
+</html>
